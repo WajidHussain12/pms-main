@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewData["Title"] = "PMS - Login";
+    Layout = null;
+}
+<link href="~/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/css/fontawesome-all.min.css" rel="stylesheet" />
+<link href="~/css/iofrm-style.css" rel="stylesheet" />
+<link href="~/css/iofrm-theme2.css" rel="stylesheet" />
+<link href="~/css/site.css" rel="stylesheet" />
+
+<div class="form-body">
+
+    <div class="row">
+
+        <div class="col-md-8" style="background-color: #ffc107;">
+
+
+
+            <img src="~/Images/Artwork.jpg.jpeg" class="img-fluid h-100" />
+
+
+        </div>
+
+        <div class="col-md-4" style="background-color: #ffc107;">
+
+            <img class="mb-4 mt-5 img-fluid" src="~/Images/250x179.png" />
+            <h4 style="font-weight:bold" class="offset-md-1">PICK-UP MANAGEMENT SYSTEM</h4>
+            <h5 class="offset-md-4 p-2">Please Sign In</h5>
+            @using (Html.BeginForm("Index", "Login", FormMethod.Post, new { @id = "myForm", @data_parsley_errors_container = "#errorContainer", @data_parsley_priority_enabled = "false" }))
+            {
+                @*@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+            {*@
+
+                @*@Html.TextBoxFor(model => model.Email, new { @class = "form-control", @placeholder = "Enter email", @required = "", @data_parsley_error_message = "Email is required", @data_parsley_type = "email" })*@
+
+                <input class="form-control" type="text" name="Email" placeholder="E-mail Address">
+                <br />
+                <input class="form-control" type="password" name="password" placeholder="Password">
+                <br />
+                <button id="submit" type="submit" class="btn btn-lg btn-primary btn-block">Login</button>
+                <a href="#">Forget password?</a>
+
+            }
+
+            <label class="text-danger">@ViewBag.Msg</label>
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+</div>
+

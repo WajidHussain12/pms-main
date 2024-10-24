@@ -1,0 +1,1747 @@
+﻿@model Models.TicketReportModel
+@using Newtonsoft.Json;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Call Pickup List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+
+
+
+<style type="text/css">
+    table {
+        font-size: small;
+    }
+
+    thead {
+        color: black !important;
+    }
+
+    b {
+        font-size: 14px;
+    }
+
+    .searchTracking4 {
+        position: absolute;
+        top: 65%;
+        left: 1%;
+        z-index: 1;
+        width: 26%;
+        margin-right: -15px;
+        margin-left: -15px;
+        background-color: transparent;
+        padding: 5px;
+    }
+
+    div #ProductPercentage {
+        position: relative;
+        top: 34em;
+    }
+
+    .circle_green {
+        padding: 8px 8px;
+        background: green;
+        height: 1px;
+        border-radius: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1px;
+        margin-right: 0px;
+        margin-top: 25px;
+        z-index: 1;
+        position: relative;
+    }
+
+    .circle_red {
+        padding: 8px 8px;
+        background: red;
+        height: 1px;
+        border-radius: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1px;
+        margin-right: 0px;
+        margin-top: 25px;
+        z-index: 1;
+        position: relative;
+    }
+
+    div #accordion {
+        position: relative;
+        top: 34em;
+    }
+
+    #pageHeading {
+        display: block !important;
+    }
+
+    .nav-tabs .nav-link {
+        height: 50px;
+        padding: 0px;
+    }
+
+    .GaugeMeter {
+        Position: Relative;
+        Text-Align: Center;
+        Overflow: Hidden;
+        Cursor: Default;
+    }
+
+        .GaugeMeter SPAN,
+        .GaugeMeter B {
+            Margin: 0 23%;
+            Width: 54%;
+            Position: Absolute;
+            Text-align: Center;
+            Display: Inline-Block;
+            Color: RGBa(0,0,0,.8);
+            Font-Weight: 100;
+            Font-Family: "Open Sans", Arial;
+            Overflow: Hidden;
+            White-Space: NoWrap;
+            Text-Overflow: Ellipsis;
+        }
+
+        .GaugeMeter[data-style="Semi"] B {
+            Margin: 0 10%;
+            Width: 80%;
+        }
+
+        .GaugeMeter S,
+        .GaugeMeter U {
+            Text-Decoration: None;
+            Font-Size: .5em;
+            Opacity: .5;
+        }
+
+        .GaugeMeter B {
+            Color: Black;
+            Font-Weight: 300;
+            Font-Size: .5em;
+            Opacity: .8;
+        }
+
+    .searchTracking {
+        position: absolute;
+        top: 4.6%;
+        left: 20%;
+        z-index: 1;
+        width: 40%;
+        margin-right: -15px;
+        margin-left: -15px;
+        background-color: transparent;
+        padding: 5px;
+    }
+
+    .searchTracking1 {
+        position: absolute;
+        top: 4%;
+        left: 1%;
+        z-index: 1;
+        width: 18%;
+        margin-right: -15px;
+        margin-left: -15px;
+        background-color: transparent;
+        padding: 5px;
+    }
+
+    .searchTracking3 {
+        position: absolute;
+        top: 60%;
+        left: 81%;
+        height: 200px;
+        z-index: 1;
+        width: 15%;
+        margin-right: -15px;
+        margin-left: -15px;
+        background-color: transparent;
+    }
+
+    .searchTrackingcol {
+        padding-top: 5px;
+        padding-left: 3px;
+        padding-right: 1px;
+        padding-bottom: 1px;
+        background-color: transparent;
+    }
+
+        .searchTrackingcol .form-group {
+            margin-bottom: 0px;
+        }
+
+    .cruve {
+        position: absolute;
+        top: 100%;
+        left: 35%;
+    }
+
+    .cervLineLeft {
+        width: 75px;
+        height: 25px;
+        border: solid 2px #000;
+        border-color: transparent transparent #000 #000;
+        border-radius: 50%/0px 0px 0px 84%;
+    }
+
+    .cervLineRigt {
+        width: 75px;
+        height: 25px;
+        border: solid 2px #000;
+        border-color: transparent #000 #000 transparent;
+        border-radius: 50%/0px 0px 84% 0px;
+    }
+
+    .cervLineCenter {
+        margin-left: 2px;
+        width: 1px;
+        height: 31px;
+        border: solid 1px #000;
+    }
+
+
+
+
+    .cervLineRigt:after,
+    .cervLineLeft:before {
+        content: '';
+        width: 40px;
+        height: 10px;
+        border: 2px solid #212529;
+        position: absolute;
+        bottom: -1px;
+        border-bottom: 0;
+    }
+
+    .cervLineRigt:after {
+        border-radius: 50%/20px 0 0 0;
+        left: -11px;
+        border-right: 0;
+    }
+
+    .cervLineLeft:before {
+        border-left: 0;
+        -moz-border-radius: 0 0 0 5px;
+        border-radius: 50%/0 20px 0 0;
+        right: -17px;
+    }
+
+    #cervLineCentervalue {
+        content: attr(data-value);
+        position: absolute;
+        left: 7px;
+        bottom: -9px;
+        border: 0;
+        width: 10px;
+        height: 10px;
+        font-size: x-large;
+        font-weight: 700;
+    }
+
+    #Msgs tbody {
+        background-color: transparent !important;
+    }
+
+    .btn {
+        line-height: 1.0;
+        text-align: initial;
+        border-color: white;
+    }
+
+        .btn .badge {
+            position: relative;
+            top: -1px;
+            font-size: small !important;
+        }
+
+    .badge {
+        display: initial;
+        box-shadow: 3px 3px 3px black;
+    }
+
+    .searchTracking2 {
+        position: absolute;
+        top: 4%;
+        z-index: 1;
+        width: 15%;
+        margin-right: -15px;
+        margin-left: -15px;
+        background-color: transparent;
+        padding: 5px;
+        left: 78em;
+    }
+
+    .row {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: initial;
+        margin-right: -15px;
+        margin-left: -15px;
+    }
+
+    label {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+    }
+
+    .canvasjs-chart-credit {
+        display: none !important;
+    }
+
+    svg {
+        overflow: hidden;
+        vertical-align: middle;
+        opacity: 0.9;
+    }
+
+        svg:hover {
+            opacity: 1;
+        }
+</style>
+<style type="text/css" media="screen">
+    @@media screen and (max-width:1196px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 49em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 30% !important;
+            left: 76% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 1340px) and (max-width:1350px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 56em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 77% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 2230px) and (max-width:2240px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 95em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 78% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 2100px) and (max-width:2200px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 89em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 79% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 1450px) and (max-width:1580px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 63em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 81% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 1680px) and (max-width:1700px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 70em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 82% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 2510px) and (max-width:2520px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 107em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 83% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    @@media screen and (min-width: 3350px) and (max-width:3370px) {
+        .searchTracking2 {
+            position: absolute;
+            top: 6% !important;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+            padding: 5px;
+            left: 143em !important;
+        }
+
+        .searchTracking3 {
+            position: absolute;
+            top: 60% !important;
+            left: 84% !important;
+            height: 200px;
+            z-index: 1;
+            width: 15%;
+            margin-right: -15px;
+            margin-left: -15px;
+            background-color: transparent;
+        }
+    }
+
+    text {
+        font-size: 10px !important;
+    }
+</style>
+
+
+<div style="width: 99%;  background-color:transparent;z-index: 1;position: absolute;margin-left:20px">
+    <div id="chartContainer" class="searchTracking3">
+        <img src="~/Images/funnel.png" width="100%" height="250px" />
+    </div>
+    <div class="searchTracking">
+        <div class="row">
+
+            <div class="col-4 searchTrackingcol">
+                <div class="form-group">
+                    <div class="input-group date" id="div_Region">
+                        <label style="margin-top: 3px;">
+                            <b>Region: </b>
+                        </label>
+                        @Html.DropDownListFor(x => Model.RegionId, new SelectList(Model.RegionList, "RegionId", "RegionName"), new { @id = "ddlRegion", @Class = "form-control", @style = "width:100%" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-4 searchTrackingcol">
+                <div class="form-group">
+                    <div class="input-group date" id="div_Zone">
+                        <label style="margin-top: 3px;">
+                            <b>Zone: </b>
+                        </label>
+                        @Html.DropDownListFor(x => Model.ZoneId, new SelectList(Model.ZoneList, "ZoneId", "ZoneName"), new { @id = "ddlZone", @Class = "form-control", @style = "width:100%" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-4 searchTrackingcol">
+                <div class="form-group">
+                    <div class="input-group date" id="div_city">
+                        <label style="margin-top: 3px;">
+                            <b>City: </b>
+                        </label>
+                        @Html.DropDownListFor(x => Model.CityID, new SelectList(Model.CityList, "CityId", "CityNameWithID"), new { @id = "ddlCity", @Class = "form-control", @style = "width:100%" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+
+            <div class="col-md-4 searchTrackingcol">
+
+                <div class="form-group">
+                    <div class="input-group" id="div_Client">
+                        <label style="margin-top: 3px;">
+                            <b>Client: </b>
+                        </label>
+                        @Html.DropDownListFor(x => Model.ClientId, Enumerable.Empty<SelectListItem>(), "-- Select Client --", new { @id = "ddlClient", @class = "form-control", @style = "Width:100%;" })
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="col-4 searchTrackingcol">
+
+                <div class="form-group">
+                    <div class='input-group date' id='from_Date'>
+                        <label style="margin-top: 3px;">
+                            <b>From: </b>
+                        </label>
+                        <div class="form-group">
+                            <input type='text' value="@DateTime.Now.ToString("dd/MM/yyyy")" class="form-control mydatepicker" id="FromDate" name="from" required />
+                            <span class="input-group-addon">
+                                <i class="fas fa-calendar-plus"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-4 searchTrackingcol">
+
+                <div class="form-group">
+
+                    <div class='input-group date' id='toDate'>
+
+                        <label style="margin-top: 3px;"><b>To: </b></label>
+                        <div class="form-group">
+                            <input type='text' value="@DateTime.Now.ToString("dd/MM/yyyy")" class="form-control mydatepicker" id="ToDate" name="to" required />
+
+                            <span class="input-group-addon">
+                                <i class="fas fa-calendar-plus"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+        <div class="row">
+
+
+            <div class="col-4 searchTrackingcol">
+
+                <div class="form-group">
+
+                    <div class='input-group date'>
+
+                        <label style="margin-top: 3px;"><b>Type: </b></label>
+                        @Html.DropDownListFor(x => x.ReportType, new List<SelectListItem> {new SelectListItem{ Text="Summary", Value = "1" },
+                        new SelectListItem{ Text="Detail", Value = "2" } }, new { @id = "ddlReportType", @style = "Width:100%;" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-1 searchTrackingcol">
+                <div class="form-group">
+                </div>
+                <div class="form-group">
+                    <button id="btnView" type="button" style="margin-top:33px" class="btn btn-success btn"><b>View</b></button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="row" style="box-shadow:0px 0px 2px black; width:100%">
+        <div class="col-lg-12" style="padding: 0px; border-right: 1px solid black">
+            <div id="child_map_canvas" style="width: 100%; height: 550px;">
+            </div>
+        </div>
+    </div>
+
+</div>
+<br />
+<div class="row" style="position: relative; top: 34em;">
+    <div class="col-md-3">
+        <div class="col-10 ml-4" style="background-color: #92d050; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Total</b>  <span id="lblTotalPickup" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+        </div>
+        <div class="col-10 ml-4" style="background-color: #e54b84; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Un-Assigned</b>  <span id="lblunassigned" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+        </div>
+        <div class="col-10 ml-4" style="background-color: #d9d9d9; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Attempted</b>  <span id="lblAttempted1" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: #bdd7ee; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Rejected</b>  <span id="lblRejected" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: red; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Failed</b>  <span id="lblFail" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: #ef903b; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">InProgress</b>  <span id="lblInProgress" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+    </div>
+    <div class="col-md-3">
+
+        <div class="col-10 ml-4" style="background-color: #d9d9d9; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Attempted</b>  <span id="lblAttempted2" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: #f4b084; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Null-Pickup</b>  <span id="lblNullPickup" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: #c6e0b4; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Shipment Collected</b>  <span id="lblShipmentCollection" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+    </div>
+    <div class="col-md-3">
+
+        <div class="col-10 ml-4" style="background-color: #d9d9d9; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Attempted</b>  <span id="lblAttempted3" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: #4472c4; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">Within SLA</b>  <span id="lblWithinSLA" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+        <div class="col-10 ml-4" style="background-color: red; min-height: 30px; margin: 2px; ">
+            <b style="color:#fff">SLA Exceed</b>  <span id="lblSlaExceed" class="badge badge-light" style="background:white !important; color:black !important; float: right; font-size: unset;margin-top:2px">0</span>
+
+        </div>
+    </div>
+</div>
+
+<div id="SummaryReport" style="position: relative; top: 34em;">
+    <div id="LeadsInfo">
+    </div>
+</div>
+
+<br />
+@*<div id="accordion">
+        <div>
+            <div class="card-header" id="headingOne" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" style=" background-color: #6c757d !important; cursor: pointer; color: white;">
+                <h5 class="mb-0" id="accordion1">
+                    <span id="lblGrid">Pickups Summary</span>     <i class="fas fa-angle-down"></i>
+                </h5>
+            </div>
+            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                <div class="card-body" style="overflow: auto;">
+                </div>
+            </div>
+
+        </div>
+    </div>*@
+<div id="accordion">
+    <table id="dtTicketReportDetail" class="table table-striped" width="100%" style="overflow:auto; font-size:small">
+    </table>
+    <br />
+    <br />
+
+</div>
+
+<script src="~/js/gauge.min.js"></script>
+<script src="~/js/GaugeMeter.js"></script>
+@* <script async defer src="https://maps.googleapis.com/maps/api/js?key=$2a$10$zGdHplxUbzBTsRH2D9XSBOiUJkJDD9tqob5hSOFL24iIVdy58m7HG&callback=init"></script> *@
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCo1mdKrEtLM_yzIe-Hd_gow3LkizArp2s&callback=init"></script>
+@* <script async defer src="https://maps.googleapis.com/maps/api/js?sensor=false&callback=init"></script> *@
+@* <script async defer src="https://api1.tplmaps.com/js-api-v2/assets/tplmaps.js?api_key=$2a$10$zGdHplxUbzBTsRH2D9XSBOiUJkJDD9tqob5hSOFL24iIVdy58m7HG"></script> *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.16/d3.min.js"></script>
+<script src="~/Assets/Graph/d3-funnel.min.js"></script>
+
+<script>
+
+    const EStatus = {
+        TotalLead: 0,
+        Pending: 1,
+        AssignedToLeopard: 2,
+        AcceptedByLeopard: 3,
+        Picked: 4,
+        NullPickup: 5,
+        UnAssigned: 6,
+        RejectedByLeopard: 7,
+        Failed: 8,
+
+    }
+    var map2 = null;
+    var gmarkers2 = [];
+    var MarkersData;
+    var ddlCityID = '@Model.User.CityID';
+    var ddlZoneID = '@Model.User.ZoneId';
+    var ddlRegionID = '@Model.User.RegionId';
+
+    var totalLead = 0;
+    var assigned = 0;
+    var accept = 0;
+    var picked = 0;
+    var nullPickup = 0;
+    var unassigned = 0;
+    var Reject = 0;
+    var fail = 0;
+
+    var withinSLATotal = 0;
+    var SLAExceedTotal = 0;
+
+
+    $(function () {
+        $("div").removeClass("container");
+        /*   $("body").css("min-height", "250%");*/
+
+        var $r_region = $('#ddlRegion').select2({ casesensitive: false, multiple: true });
+        $r_region.val(ddlRegionID).trigger("change");
+
+        var $r_zone = $('#ddlZone').select2({ casesensitive: false, multiple: true });
+        $r_zone.val(ddlZoneID).trigger("change");
+
+
+
+
+        var $r_cityId = $('#ddlCity').select2({ casesensitive: false, multiple: true });
+        $r_cityId.val(ddlCityID).trigger("change");
+
+        $('#ddlReportType').select2();
+        $('#ddlClient').select2({ casesensitive: false });
+
+
+        LoadClients(ddlCityID)
+        LoadFunnel();
+        LoadGrid();
+        LoadGridSummary();
+
+
+        LoadMarker();
+        $("#btnView").on('click', function () {
+            LoadFunnel();
+            LoadGrid();
+            LoadGridSummary();
+            LoadMarker();
+        });
+
+        $('#ddlRegion').on('select2:select select2:unselect', function (e) {
+
+            var ids = $(this).val();
+            ids = ids.join(",");//ids.map(x => parseInt(x));
+            getZones(ids);
+        });
+
+        $('#ddlZone').on('select2:select select2:unselect', function (e) {
+
+            var ids = $(this).val();
+            ids = ids.join(",");//ids.map(x => parseInt(x));
+            getCities(ids);
+        });
+        $('#ddlCity').on('select2:select select2:unselect', function (e) {
+
+            var ids = $(this).val();
+            ids = ids.join(",");
+            LoadClients(ids);
+        });
+        $("#dtTicketReportDetail").on('click', '.clsViewLeopOnMap', function (e) {
+            debugger;
+            var courierID = $(this).text();
+
+            var values = [];
+
+            values = $.grep(MarkersData, function (e) { return e.CourierNameWithId == courierID; });
+            if (values.length > 0) {
+                SetMarkersOnMap(values);
+
+            }
+            else {
+                DisplayErrorPopup("Cordinates not found");
+                return false;
+            }
+
+        });
+
+        //SAHIL SAGHEER AKHTER
+        $("#dtTicketReportDetail").on('click', '.clsLoc', function (e) {
+
+            debugger;
+
+            var currentRow = $(this).closest('tr');
+            var cityValue = currentRow.find("th:eq(1)").text();
+            //var courierid = currentRow.find("th:eq(2)").text().split("-")[1];
+            var courierid = currentRow.find("th:eq(2)").text().split("-")[0]; //Nehal Ali Dated on: 27/03/2023
+
+
+
+            if (cityValue != '' || courierid != '') {
+                actionName = "/GetMapMarkerwithCode";
+                ControllerName = "/TicketReport";
+                areaName = "";
+                var param = "cityValue=" + cityValue + "&courierid=" + courierid;
+                // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+                GetData(areaName, ControllerName, actionName, param, CallBackGetDataNotification, undefined, 'json', true);
+            }
+
+        });
+
+
+    });
+
+    //SAHIL SAGHEER AKHTER
+
+    function CallBackGetDataNotification(result) {
+        debugger;
+        if (result == "" || result == null) {
+            // Hide the loader after 5 seconds
+            setTimeout(function () {
+                var loaders = document.querySelectorAll('.loader');
+                loaders.forEach(function (loader) {
+                    loader.style.display = 'none';
+                });
+            }, 5000);
+            //$(".loader").hide();
+            DisplayErrorPopup("Location Not Found not found");
+            return false;
+        }
+
+        var result2 = $.parseJSON(result);
+        var p_Latitude = result2.latitude;
+        var p_Longitude = result2.longitude;
+        var City = result2.cityName;
+        var CourierName = result2.couriername;
+        var current_location_status = 8
+
+        var ListDetails = [];
+        class MapDetails {
+
+            constructor(p_Latitude, p_Longitude, City, CourierName, current_location_status) {
+                this.p_Latitude = p_Latitude;
+                this.p_Longitude = p_Longitude;
+                this.City = City;
+                this.CourierName = CourierName;
+                this.current_location_status = current_location_status
+            }
+        }
+
+        detail = new MapDetails(
+            p_Latitude,
+            p_Longitude,
+            City,
+            CourierName,
+            current_location_status
+        );
+
+        ListDetails.push(detail);
+        if (ListDetails.length > 0) {
+            SetMarkersOnMap(ListDetails);
+            $(window).scrollTop(0);
+        }
+        else {
+            DisplayErrorPopup("Current Location Not Found not found");
+            return false;
+        }
+
+    };
+    /* Map Start */
+    function toggleBounce() {
+        if (marker.getAnimation() !== null) {
+            marker.setAnimation(null);
+        } else {
+            marker.setAnimation(google.maps.Animation.BOUNCE);
+        }
+    }
+    var removeMarkers = function () {
+
+        for (var i = 0; i < gmarkers2.length; i++) {
+            gmarkers2[i].setMap(null);
+        }
+    };
+    function initMap2() {
+        // Create a map object and specify the DOM element for display.
+        var mapOptions = {
+            center: new google.maps.LatLng(30.161145493747835, 71.06412652218694),
+            zoom: 5,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        };
+        map2 = new google.maps.Map(document.getElementById("child_map_canvas"),
+            mapOptions);
+
+    };
+    function init() {
+        initMap2();
+    }
+    function DefaultMap(country, map) {
+
+        if (map != null) {
+            var geocoder = new google.maps.Geocoder();
+
+            geocoder.geocode({ 'address': country }, function (results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    map.setCenter(results[0].geometry.location);
+                }
+            });
+        }
+
+    }
+
+    /*Map End */
+    function LoadFunnel() {
+
+        var regionID = $('#ddlRegion').val().join(",");
+        var zoneID = $('#ddlZone').val().join(",");
+        var cityId = $('#ddlCity').val().join(",");
+        var from = $('#FromDate').val();
+        var to = $('#ToDate').val();
+
+        var clntID = $('#ddlClient').val() == null ? 0 : $('#ddlClient').val();
+        $.ajax({
+            url: '@Url.Action("GetCallPickupSummary", "TicketReport")' + '?regionid=' + regionID + '&zoneid=' + zoneID + '&cityId=' + cityId + '&fromDate=' + from + '&toDate=' + to + '&clientID=' + clntID,
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (result) {
+
+                debugger;
+                if (result != null && result.length > 0) {
+
+
+                    totalLead = $.grep(result, function (e) { return e.id == EStatus.TotalLead; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.TotalLead; })[0].SCount : 0;
+                    assigned = $.grep(result, function (e) { return e.id == EStatus.AssignedToLeopard; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.AssignedToLeopard; })[0].SCount : 0;
+                    unassigned = $.grep(result, function (e) { return e.id == EStatus.UnAssigned; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.UnAssigned; })[0].SCount : 0;
+                    accept = $.grep(result, function (e) { return e.id == EStatus.AcceptedByLeopard; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.AcceptedByLeopard; })[0].SCount : 0;
+                    picked = $.grep(result, function (e) { return e.id == EStatus.Picked; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.Picked; })[0].SCount : 0;
+                    nullPickup = $.grep(result, function (e) { return e.id == EStatus.NullPickup; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.NullPickup; })[0].SCount : 0;
+                    Reject = $.grep(result, function (e) { return e.id == EStatus.RejectedByLeopard; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.RejectedByLeopard; })[0].SCount : 0;
+                    fail = $.grep(result, function (e) { return e.id == EStatus.Failed; }).length > 0 ? $.grep(result, function (e) { return e.id == EStatus.Failed; })[0].SCount : 0;
+
+                }
+
+                var data =
+                    [
+                        ['Total', totalLead],
+                        ['Assigned', assigned],
+                        ['InProgress', accept],
+                        ['Un-Assigned', unassigned],
+                        ['Rejected', Reject],
+                        ['Failed', fail],
+                        ['Attempted', picked + nullPickup],
+
+                    ];
+                //var sortarray = [
+                //    ['Total', assigned + unassigned + accept + picked + nullPickup + Reject + fail],
+                //    ['Assigned', assigned],
+                //    ['InProgress', accept],
+                //    ['Un-Assigned', unassigned],
+                //    ['Rejected', Reject],
+                //    ['Attempted', picked + nullPickup],
+                //]
+                //var sortedArray = sortarray.sort(function (a, b) {
+
+                //    return b[1] - a[1];
+                //});
+                //sortedArray.push(['REJECT', Cancel]);
+                //sortedArray.push(['ACQUIRE', Close]);
+                //sortedArray.unshift(['LEADS', TotalLead]);
+                var options =
+                {
+                    chart: {
+                        curve: {
+                            enabled: true,
+                        },
+                    },
+                };
+
+                var chart = new D3Funnel('#chartContainer');
+                chart.draw(data, options);
+
+                //$(".searchTracking3").css("display", "block");
+
+
+            }
+
+        });
+    }
+    function LoadGrid() {
+
+        var regionID = $('#ddlRegion').val().join(",");
+        var zoneID = $('#ddlZone').val().join(",");
+        var cityID = $('#ddlCity').val().join(",");
+        var from = $('#FromDate').val();
+        var to = $('#ToDate').val();
+        var rType = $('#ddlReportType').val();
+        var clntID = $('#ddlClient').val() == null ? 0 : $('#ddlClient').val();
+        $('#rType').text(rType == 1 ? 'Pickups Summary' : 'Pickups Detail');
+
+
+        actionName = "/GetTicketReportData";
+        ControllerName = "/TicketReport";
+        areaName = "";
+        var param = "regionid=" + regionID + "&zoneIDs=" + zoneID + "&cityId=" + cityID + "&fromDate=" + from + "&toDate=" + to + "&rType=" + rType + "&clientID=" + clntID;
+        // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+        GetData(areaName, ControllerName, actionName, param, CallBackGetDataTicketReports, undefined, 'json', true);
+
+    }
+    function LoadGridSummary() {
+
+        //var zoneID = $('#ddlZone').val().join(",");
+        //var cityID = $('#ddlCity').val().join(",");
+        //var from = $('#FromDate').val();
+        //var to = $('#ToDate').val();
+
+
+
+        //    actionName = "/GetTicketReportSummaryData";
+        //    ControllerName = "/TicketReport";
+        //    areaName = "";
+        //var param = "zoneIDs=" + zoneID + "&cityId="+ cityID + "&fromDate=" + from + "&toDate=" + to;
+        //    // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+        //    GetData(areaName, ControllerName, actionName, param, CallBackGetDataTicketReportSummary, undefined, 'json', true);
+
+        $("#lblTotalPickup").text(totalLead);
+        $("#lblunassigned").text(unassigned);
+        $("#lblAttempted1").text(picked + nullPickup);
+        $("#lblRejected").text(Reject);
+        $("#lblFail").text(fail);
+        $("#lblInProgress").text(assigned + accept);
+        $("#lblAttempted2").text(picked + nullPickup);
+        $("#lblNullPickup").text(nullPickup);
+        $("#lblShipmentCollection").text(picked);
+        $("#lblAttempted3").text(picked + nullPickup);
+
+
+
+    }
+    function LoadMarker() {
+        var regionID = $('#ddlRegion').val().join(",");
+        var zoneID = $('#ddlZone').val().join(",");
+        var cityID = $('#ddlCity').val().join(",");
+        var from = $('#FromDate').val();
+        var to = $('#ToDate').val();
+        var clntID = $('#ddlClient').val() == null ? 0 : $('#ddlClient').val();
+
+        actionName = "/GetMarkersData";
+        ControllerName = "/TicketReport";
+        areaName = "";
+        var param = "regionid=" + regionID + "&zoneIDs=" + zoneID + "&cityId=" + cityID + "&fromDate=" + from + "&toDate=" + to + "&clientID=" + clntID;
+        // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+        GetData(areaName, ControllerName, actionName, param, CallBackGetMarkersData, undefined, 'json', true);
+
+    }
+    var getZones = (reg_ids, vals) => {
+
+
+        if (reg_ids != '') {
+            actionName = "/GetZonesByRegionIds";
+            ControllerName = "/TicketReport";
+            areaName = "";
+            var param = "regionids=" + reg_ids;
+            // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+            GetData(areaName, ControllerName, actionName, param, CallBackGetZones, undefined, 'json', true);
+        }
+
+    };
+    var getCities = (zids, vals) => {
+
+
+        if (zids != '') {
+            actionName = "/GetCitiesByZoneIds";
+            ControllerName = "/TicketReport";
+            areaName = "";
+            var param = "zoneids=" + zids;
+            // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+            GetData(areaName, ControllerName, actionName, param, CallBackGetCities, undefined, 'json', true);
+        }
+
+    };
+    function LoadClients(cityId) {
+
+
+        if (cityId != '') {
+            actionName = "/GetClients";
+            ControllerName = "/TicketReport";
+            areaName = "";
+            var param = "CityIDs=" + cityId + "";
+            // var Isasync = ParseToBoolean(IsUpdateVoucher) ? false : true;
+            GetData(areaName, ControllerName, actionName, param, CallBackGetClients, undefined, 'json', true);
+        }
+    }
+    function CallBackGetClients(result) {
+
+
+        LoadPayeeDataAndApplyVirtulization(result);
+
+
+
+    }
+
+
+
+    function CallBackGetDataTicketReports(result) {
+        debugger
+        var clientID = $('#ddlClient').val() == null ? 0 : $('#ddlClient').val();
+        if (result != null && result.length > 0) {
+            var rType = $('#ddlReportType').val();
+            var colCnt = rType == 1 && clientID == 0 ? 3 : rType == 1 && clientID != 0 ? 4 : 5;
+            if ($.fn.DataTable.isDataTable('#dtTicketReportDetail')) {
+                $('#dtTicketReportDetail').DataTable().destroy();
+            }
+            $("#dtTicketReportDetail").empty();
+
+            var columns = "<thead><tr style='background-color: #a48a1b; color: #fff;    position: sticky;top: 0px;z - index: 1;'>";
+            var tblRows = "<tbody>";
+
+            $.each(result[0], function (key, value) {
+
+                //SAHIL SAGHEER AKHTER WORKING
+                if (rType == 1 && (key == 'Leopards' || key == 'Location')) {
+
+                }
+                else if (rType == 1 && key == 'Client' && clientID == 0) {
+
+                }
+                else {
+                    columns += "<th>" + key + "</th>";
+                }
+
+            });
+
+            var headerRow = $(columns + "</tr></thead>");
+
+            $("#dtTicketReportDetail").append(headerRow);
+
+            for (var j = 0; j < result.length; j++) {
+                tblRows += "<tr>";
+
+                $.each(result[j], function (key, value) {
+
+                    //SAHIL SAGHEER AKHTER WORKING
+                    if (rType == 1 && (key == 'Leopards' || key == 'Location')) {
+
+                    }
+                    else if (rType == 1 && key == 'Client' && clientID == 0) {
+
+                    }
+                    else {
+                        if (key == 'Leopards') {
+                            tblRows += "<th><a class='clsViewLeopOnMap' href='#'>" + value + "</a></th>";
+                        }
+                        else {
+                            tblRows += "<th>" + value + "</th>";
+                        }
+
+                    }
+
+                });
+
+                tblRows += "</tr>";
+            }
+
+            var bodyRow = $(tblRows + "</tbody>");
+            $("#dtTicketReportDetail").append(bodyRow);
+
+
+
+
+
+
+            var ftr = " <tfoot style='text-align: left;background-color: lightslategray;color: aliceblue;font-size: large;'><tr> " +
+                "<th></th>" +
+                "<th></th>";
+            //SAHIL SAGHEER AKHTER WORKING
+            if (rType == 2) {
+                ftr += "<th></th>";
+                ftr += "<th></th>";
+            }
+            if (rType == 1 && clientID == 0) {
+
+            }
+            else {
+                ftr += "<th></th>";
+            }
+            ftr += "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "<th></th>" +
+                "</tr >" +
+                "</tfoot >";
+            $("#dtTicketReportDetail").append(ftr);
+            $("#dtTicketReportDetail").DataTable({
+                destroy: true,
+                fnClearTable: true,
+                "ordering": false,
+                "pageLength": 25,
+
+                dom: 'Bfrtip', "buttons": ['excel', {
+                    extend: 'pdf',
+                    text: 'PDF',
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    customize: function (pdfDocument) {
+
+                        pdfDocument.content[1].table.headerRows = 2;
+                        var firstHeaderRow = [];
+                        $('#GridPages').find("thead>tr:first-child>th").each(
+
+                            function (index, element) {
+
+
+                                var colSpan = element.getAttribute("colSpan");
+
+                                //if (element.innerHTML == 'Account Code' || element.innerHTML == 'Account Name') {
+                                //    element.innerHTML = ''
+
+                                //}
+
+                                firstHeaderRow.push({
+                                    text: element.innerHTML,
+                                    style: "tableHeader",
+                                    colSpan: colSpan
+                                });
+
+                                for (var i = 0; i < colSpan - 1; i++) {
+
+                                    firstHeaderRow.push({});
+                                }
+                            });
+                        if (firstHeaderRow.length > 0) {
+                            pdfDocument.content[1].table.body.unshift(firstHeaderRow);
+                        }
+
+
+                    }
+                }],
+                "footerCallback": function (row, data, start, end, display) {
+
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                                i : 0;
+                    };
+
+                    // computing column Total of the complete result
+                    // -- CHANGE
+                    var tAssign = api
+                        .column(colCnt + 0)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+
+                    var underProcess = api
+                        .column(colCnt + 1)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tAttempted = api
+                        .column(colCnt + 2)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tReject = api
+                        .column(colCnt + 3)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tInProgress = api
+                        .column(colCnt + 4)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tnullPickUp = api
+                        .column(colCnt + 5)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tpicked = api
+                        .column(colCnt + 6)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tWithinSLA = api
+                        .column(colCnt + 7)
+                        .data()
+                        .reduce(function (a, b) {
+                            withinSLATotal = intVal(a) + intVal(b);
+                            return withinSLATotal;
+                        }, 0)
+                    var tSlAExceed = api
+                        .column(colCnt + 8)
+                        .data()
+                        .reduce(function (a, b) {
+                            SLAExceedTotal = intVal(a) + intVal(b);
+                            return SLAExceedTotal;
+                        }, 0)
+                    var tSlAExceed30 = api
+                        .column(colCnt + 9)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tSlAExceed60 = api
+                        .column(colCnt + 10)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+                    var tSlAExceed1hrplus = api
+                        .column(colCnt + 11)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0)
+
+                    // Update footer by showing the total with the reference of the column index
+                    $(api.column(0).footer()).html('');
+                    $(api.column(1).footer()).html('');
+                    $(api.column(2).footer()).html('Total:');
+                    if (rType == 2) {
+                        $(api.column(2).footer()).html('');
+                    }
+
+                    $(api.column(colCnt + 0).footer()).html(tAssign);
+                    $(api.column(colCnt + 1).footer()).html(underProcess);
+                    $(api.column(colCnt + 2).footer()).html(tAttempted);
+                    $(api.column(colCnt + 3).footer()).html(tReject);
+                    $(api.column(colCnt + 4).footer()).html(tInProgress);
+                    $(api.column(colCnt + 5).footer()).html(tnullPickUp);
+                    $(api.column(colCnt + 6).footer()).html(tpicked);
+                    $(api.column(colCnt + 7).footer()).html(tWithinSLA);
+                    $(api.column(colCnt + 8).footer()).html(tSlAExceed);
+                    $(api.column(colCnt + 9).footer()).html(tSlAExceed30);
+                    $(api.column(colCnt + 10).footer()).html(tSlAExceed60);
+                    $(api.column(colCnt + 11).footer()).html(tSlAExceed1hrplus);
+                    //SAHIL SAGHEER AKHTER WORKING
+                    if (rType == 2) {
+                        $(api.column(colCnt + 12).footer()).html('');
+                    }
+                },
+
+
+            });
+
+            $("#lblWithinSLA").text(withinSLATotal);
+            $("#lblSlaExceed").text(SLAExceedTotal);
+
+            //var ht = $("#accordion").height();
+            //$("#accordion").css("height", ht+50);
+        }
+        else {
+            withinSLATotal = 0;
+            SLAExceedTotal = 0;
+            $("#lblWithinSLA").text(withinSLATotal);
+            $("#lblSlaExceed").text(SLAExceedTotal);
+            $('#dtTicketReportDetail tbody').remove();
+            $('#dtTicketReportDetail tfoot').remove();
+
+        }
+
+
+    }
+
+
+    //SAHI SAGHEER AKHTER
+    //function CallBackGetDataTicketReportSummary(result) {
+    //    if (result != null && result.length > 0)
+    //    {
+
+
+    //    var ColumnCount = 1;
+    //    $("#LeadsInfo").empty();
+    //    var divs = "";
+    //    divs += "<div class='row'>";
+    //    $.each(result, function (key, value) {
+    //        if (ColumnCount > 5) { divs += "<div class='row' style='margin - top: 3px'>";}
+
+    //        if (ColumnCount > 5)
+    //        {
+    //            divs += "<div class='col-md-2 ml-4' style='background-color:" + result[key].colour + ";" + "min-height:30px; border-radius:20px; margin: 2px;'\>" +
+    //                "<b style=color:#fff> " + result[key].name + "</b > " +
+    //                "<span  class='badge badge-light' style='background:white!important;color:black!important;float:right;font-size:unset;margin-top:2px'>" + result[key].SCount + "</span> </div>";
+    //            ColumnCount = 1;
+    //        }
+    //        else
+    //        {
+    //            divs += "<div class='col-md-2 ml-4' style='background-color:" + result[key].colour + ";" + "min-height:30px; border-radius:20px; margin: 2px;'\>" +
+    //                "<b style=color:#fff> " + result[key].name + "</b > " +
+    //                "<span  class='badge badge-light' style='background:white!important;color:black!important;float:right;font-size:unset;margin-top:2px'>" + result[key].SCount + "</span> </div>";
+    //            ColumnCount++;
+    //        }
+    //        if (ColumnCount > 5) { divs += "</div>"; }
+    //    });
+
+    //        $("#LeadsInfo").append(divs);
+    //    }
+    //}
+    function CallBackGetMarkersData(rs) {
+        MarkersData = rs;
+        SetMarkersOnMap(rs);
+    }
+
+    function CallBackGetZones(result) {
+
+        result.unshift({ ZoneId: '', ZoneName: 'All Assigned Zones' })
+        var Zoneids = [];
+        var indx = 0;
+        var Zonedata = $.map(result, function (obj) {
+
+            obj.id = obj.ZoneId; // replace pk with your identifier
+            obj.text = obj.ZoneName;
+            Zoneids[indx++] = obj.ZoneId == '' ? 0 : obj.ZoneId;
+            return obj;
+        });
+
+
+        $("#ddlZone").html('').select2();
+        $('#ddlZone').select2({ data: Zonedata }).val('').trigger("change");
+
+
+        ids = Zoneids.join(",");
+        getCities(ids);
+
+    }
+
+
+    function CallBackGetCities(result) {
+
+        result.unshift({ CityId: '', CityNameWithID: 'All Assigned Citites' })
+        var Citydata = $.map(result, function (obj) {
+            obj.id = obj.CityId; // replace pk with your identifier
+            obj.text = obj.CityNameWithID;
+            return obj;
+        });
+
+
+        $("#ddlCity").html('').select2();
+        $('#ddlCity').select2({ data: Citydata }).val('').trigger("change");
+
+    }
+    function SetMarkersOnMap(couriersData) {
+        removeMarkers();
+
+        var z = 0;
+        var bounds = new google.maps.LatLngBounds();
+        var infoWindow = new google.maps.InfoWindow();
+        for (let v of couriersData) {
+
+            if ((v.p_Latitude == "" || v.p_Latitude == null) || (v.p_Longitude == "" || v.p_Longitude == null)) {
+                continue;
+            }
+
+
+            var position = new google.maps.LatLng(parseFloat(v.p_Latitude), parseFloat(v.p_Longitude));
+            var pjson = position.toJSON();
+            if (!isNaN(pjson.lat) && !isNaN(pjson.lng)) {
+                bounds.extend(position);
+            }
+
+
+            var iconimg = null;
+            if (v.current_status == 5) {
+                iconimg = '@Url.Content("~/Assets/Icons/NullPickedIcon.png")';
+            }
+
+            //SAHIL SAGHEER AKHTER
+            else {
+
+                if (v.current_location_status == 8) {
+                    iconimg = '@Url.Content("~/Assets/Icons/NullPickedIcon.png")';
+                }
+                else {
+
+                    iconimg = '@Url.Content("~/Assets/Icons/pickedicon.png")';
+                }
+            }
+
+
+            if (iconimg == null) {
+                continue;
+            }
+            marker = new google.maps.Marker({
+                map: map2,
+                position: position,
+                icon: {
+                    url: iconimg,
+                    size: new google.maps.Size(35, 50),
+                    scaledSize: new google.maps.Size(35, 50),
+                    labelOrigin: new google.maps.Point(65, 30)
+                }
+            });
+
+            gmarkers2.push(marker);
+            google.maps.event.addListener(marker,
+                'mouseover',
+                (function (marker, z) {
+                    return function () {
+
+                        var infoWindowHtml =
+                            '<div class="info_content" style="text-align:center; padding-top:10px; width:180px !important;height:110px !important">';
+                        infoWindowHtml += '<p style="margin-bottom: 1px;">City <b>' + v.City + '</b></p>'
+                        infoWindowHtml += '<p  style="margin-bottom: 1px;">Leopard: <b>' + v.CourierName + '</b></p>'
+                        /*infoWindowHtml += '<p  style="margin-bottom: 1px;">TicketID: <b>' + v.id + '</b></p>'*/
+
+                        //SAHIL SAGHEER AKHTER
+                        if (v.current_location_status == 8) {
+
+
+                            infoWindowHtml += '<p  style="margin-bottom: 1px;">Latitude: <b>' + v.p_Latitude + '</b></p>'
+                            infoWindowHtml += '<p  style="margin-bottom: 1px;">Longitude: <b>' + v.p_Longitude + '</b></p>'
+                        }
+                        else {
+                            infoWindowHtml += '<p  style="margin-bottom: 1px;">TicketID: <b>' + v.id + '</b></p>'
+                        }
+
+                        //if (v.PurposeId == 4) {
+                        //    infoWindowHtml += '<p  style="margin-bottom: 1px;">Created Date: <b>' + moment(v.CreatedDate).format('YYYY-MM-DD hh:mm:ss') + '</b></p>'
+                        //    infoWindowHtml += '<p  style="margin-bottom: 1px;">Amount: <b>' + numberWithCommas(v.Amount) + '</b></p>'
+                        //}
+                        //else {
+                        //    infoWindowHtml += '<p  style="margin-bottom: 1px;">CheckIn Time: <b>' + moment(v.CreatedDate).format('hh:mm:ss') + '</b></p>'
+                        //    infoWindowHtml += '<p  style="margin-bottom: 1px;">CheckOut Time: <b>' + moment(v.Visit_CheckOut_Date).format('hh:mm:ss') + '</b></p>'
+                        //}
+                        infoWindowHtml += '</div>';
+
+                        infoWindow.setContent(infoWindowHtml);
+                        infoWindow.open(map2, marker);
+                        marker.setAnimation(google.maps.Animation.BOUNCE);
+                    }
+                })(marker, z));
+            google.maps.event.addListener(marker,
+                'mouseout',
+                (function (marker, z) {
+                    return function () {
+                        infoWindow.close();
+                        marker.setAnimation(null);
+                    }
+                })(marker, z));
+
+            z++;
+
+        }
+        if (!bounds.isEmpty()) {
+            map2.fitBounds(bounds);
+        }
+        else {
+            DefaultMap("Pakistan", map2);
+        }
+
+    }
+
+    function LoadPayeeDataAndApplyVirtulization(Client_List) {
+
+        var data2 = $.map(Client_List, function (obj) {
+            obj.id = obj.CLNT_ID; // replace pk with your identifier
+            obj.text = obj.NameWithID;
+            return obj;
+        });
+
+        /*Virtulization Start*/
+        $("#ddlClient").html('').select2();
+        $('#ddlClient').select2('destroy');
+        var pageValid = 1;
+
+        var load100Data = function (actualData, previousResult, page, query) {
+
+            var result = [];
+            var pageCount = Math.ceil(actualData.length / 100);
+
+            var resultToLoad = page * 100;
+
+            if (query.term != undefined && query.term.trim() != '') {
+                result = $.grep(actualData, function (e) {
+                    return e.text.toString().includes(query.term);
+                });
+            }
+            else {
+
+                for (var i = previousResult; i < resultToLoad; i++) {
+                    if (i >= actualData.length) {
+                        break;
+                    }
+
+                    result.push(actualData[i])
+                }
+            }
+
+            return result;
+        };
+
+        var dataAlreadyLoaded = 0;
+
+        $("#ddlClient").select2({
+            placeholder: { id: '0', text: 'All' },
+            allowClear: true,
+            minimumInputLength: 0,
+            ajax: {
+                fakeCall: true,
+                ReturnData: data2,
+                delay: 1000,
+                allowClear: true,
+                data: function (params) {
+                    var query = {
+                        search: params.term,
+                        type: 'public'
+                    }
+
+                    // Query parameters will be ?search=[term]&type=public
+                    return query;
+                },
+                processResults: function (data, query) {
+
+                    var preselected = $('#ddlClient').val();
+
+
+
+                    //if (preselected != undefined && preselected != null && preselected != '' && parseInt(preselected) > 0) {
+                    //    if (query.term == undefined) {
+                    //        query.term = preselected;
+                    //    }
+                    //}
+
+                    if (query.term == undefined || query.term.trim() == '') {
+                        if (query._type != undefined && query._type == 'query:append') {
+                            //
+                            //pageValid++;
+                        } else {
+                            dataAlreadyLoaded = 0;
+                        }
+
+                        tempData = load100Data(data, dataAlreadyLoaded, query.page == undefined ? 1 : query.page, query);//load100Data(data, dataAlreadyLoaded, pageValid, query);
+                        dataAlreadyLoaded += tempData.length;
+                        more = dataAlreadyLoaded != data.length;
+
+                    } else {
+                        more = false;
+                        tempData = load100Data(data, dataAlreadyLoaded, pageValid, query);
+                        pageValid = 1;
+                    }
+
+                    return {
+                        results: tempData,
+                        pagination: { more: more }
+                    };
+                }
+            }
+        });
+
+
+        /*Virtulization END*/
+    }
+</script>

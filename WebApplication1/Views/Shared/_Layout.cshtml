@@ -1,0 +1,240 @@
+﻿
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="~/Assets/Select2_v_4.0.6/select2.min.css" rel="stylesheet" />
+    <link href="~/Assets/Bootstrap_v_4.1.1/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <link href="~/Assets/TimePicker/bootstrap-timepicker.css" rel="stylesheet" />
+    <script src="~/Assets/jquery_v_3.3.1/jquery-3.3.1.min.js"></script>
+    <script src="~/Assets/jquery_v_3.3.1/jquery-ui.min.js"></script>
+    <script src="~/Assets/Bootstrap_v_4.1.1/bootstrap.min.js"></script>
+    <link href="~/Assets/Dataparsley_v_2.8.1/parsely.css" rel="stylesheet" />
+    <link href="~/Assets/DataTable_v_1.10.16/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/Assets/DataTable_v_1.10.16/dataTables.tableTools.min.css" rel="stylesheet" />
+    <link href="~/Assets/fontawesome-free-5.2.0-web/css/all.css" rel="stylesheet" />
+    <script src="~/Assets/MaskedTextbox/jquery.inputmask.bundle.js"></script>
+
+    <style>
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 25;
+            opacity: 0.5;
+            filter: alpha(opacity=50);
+        }
+
+        .loader-image {
+            position: absolute;
+            top: 350px;
+            left: 50%;
+            width: 75px;
+            height: 90px;
+            z-index: 26;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+        }
+
+        @@-webkit-keyframes spin {
+            0% {
+                -webkit-transform: rotate(0deg);
+            }
+
+            100% {
+                -webkit-transform: rotate(360deg);
+            }
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .nav-link-button {
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            border-radius: 0.25rem;
+            box-shadow: inset 0 3px 6px rgb(0 0 0 / 16%), 0 4px 6px rgb(0 0 0 / 45%);
+            border-radius: 10px;
+        }
+        .activeButton{
+            background-color:#000;
+            color:#fff !important;
+        }
+        .activeButton:hover {
+            background-color:gray;
+            color: #fff !important;
+        }
+
+    </style>
+    <script>
+
+        $(function () {
+
+            
+            var module = sessionStorage.getItem("menu");
+            if (module != undefined && module != null && module != '')
+            {
+                $("ul li a").each(function ()
+                {
+                    
+                    if ($(this).text() === module)
+                    {
+                        $(this).toggleClass('activeButton');
+                    }
+                   
+                });
+            }
+            
+            $('.nav-link-button').on('click', function () {
+                
+                sessionStorage.setItem("menu", this.text);
+              
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        
+        <nav id="navbar_top" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3" style="background-color:#ffc107 !important">
+
+            <a class="navbar-brand mr-0 mr-md-1  float-lg-right" href="@string.Format("{0}://{1}{2}{3}", Context.Request.Scheme, Context.Request.Host, "/PMS", "/Home")" aria-label="Bootstrap">
+                <img class="ml-3" src="~/Assets/Image-resources/250x179.png" height="25" />
+
+            </a>
+
+
+
+            <div class="container">
+
+                @*<a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">PMS</a>*@
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+
+                    <ul class="navbar-nav flex-grow-2">
+
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle  fa fa-user-circle" style="font-size:29px" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a>
+                            <div class="dropdown-menu" style="margin-left:-26px;" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Login" asp-action="Logout">Log Out</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Login" asp-action="ChangePassword">Change Password</a>
+
+                            </div>
+                        </li>
+
+
+
+                    </ul>
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item mr-3">
+                            <a class="nav-link text-dark nav-link-button" asp-area="" asp-controller="Client" asp-action="Index">Client Setup</a>
+                        </li>
+                        <li class="nav-item mr-3">
+                            <a class="nav-link text-dark nav-link-button" asp-area="" asp-controller="Client" asp-action="RegularPickupList">Client Setup List</a>
+                        </li>
+                        <li class="nav-item mr-3">
+                            <a class="nav-link text-dark nav-link-button" asp-area="" asp-controller="Shuffling" asp-action="Index">Ticket Management</a>
+                        </li>
+                        <li class="nav-item mr-3">
+                            <a class="nav-link text-dark nav-link-button" asp-area="" asp-controller="OnCall" asp-route-sc="1" asp-action="Index">New Ticket</a>
+                        </li>
+                        <li class="nav-item mr-3">
+                            <a class="nav-link text-dark nav-link-button" asp-area="" asp-controller="TicketReport" asp-action="TicketReportView">Dashboard</a>
+                        </li>
+
+                        @*<li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                On Call Pickup
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="OnCall" asp-action="Index" asp-route-sc="2">Cash</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="OnCall" asp-action="Index" asp-route-sc="1">Corporate</a>
+
+                            </div>
+                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="OnCall" asp-action="CallPickupList">Call Pickup List</a>
+                            </li>*@
+
+
+
+
+                    </ul>
+
+
+
+                </div>
+            </div>
+        </nav>
+
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted fixed-bottom" style="background-color:#ffc107 !important">
+        <div class="container">
+            &copy; 2021 - Leopards Technology - All Rights Reserved
+        </div>
+    </footer>
+
+
+    <script src="~/Assets/Select2_v_4.0.6/select2.full.js"></script>
+    <script src="~/Assets/Moment_v_2.2.1/moment.js"></script>
+    <script src="~/Assets/Bootstrap_v_4.1.1/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/Assets/TimePicker/bootstrap-timepicker.js"></script>
+    <script src="~/Assets/treeview/js/jquery.tree-multiselect.js"></script>
+    <script src="~/Assets/Custom/Helper.js"></script>
+    <script src="~/Assets/Custom/FetchDataViaAjax.js"></script>
+    <script src="~/Assets/SweetAlert_v_2/sweetalert.min.js"></script>
+    <script src="~/Assets/Dataparsley_v_2.8.1/parsley.js"></script>
+    <script src="~/Assets/DataTable_v_1.10.16/datatables.min.js"></script>
+    <script src="~/Assets/DataTable_v_1.10.16/dataTables.bootstrap4.min.js"></script>
+    <script src="~/Assets/DataTable_v_1.10.16/dataTables.tableTools.min.js"></script>
+    <script>
+        $(function () {
+            $('.mydatepicker').datetimepicker({ date: new Date(), format: 'DD/MM/YYYY' });
+            $('.timepicker').datetimepicker({ format: 'HH:mm' });
+            function noTransitionAnimation() {
+
+                $(".loader").show();
+
+            }
+
+           
+
+
+
+
+        });
+        $(window).on("load", function (e) {
+
+            $(".loader").hide();
+
+        });
+    </script>
+    <div class="loader">
+        <img class="loader-image" src="~/Images/Navigator.png" />
+    </div>
+
+</body>
+</html >
